@@ -1,0 +1,13 @@
+{"kind": "run", "mode": "scripted_demo", "question": "查找 Ada Lovelace 的出生年份，并用计算器算出 100 年后是哪一年，给出来源。", "stop_reason": "completed"}
+{"kind": "model", "step": 1}
+{"kind": "action", "step": 1, "tool": "wiki_search", "arguments": {"query": "Ada Lovelace birth year"}}
+{"kind": "observation", "step": 1, "tool": "wiki_search", "observation": {"ok": true, "fixture": true, "results": [{"title": "Ada Lovelace", "url": "https://en.wikipedia.org/wiki/Ada_Lovelace", "snippet": "English mathematician, born 10 December 1815."}]}}
+{"kind": "model", "step": 2}
+{"kind": "action", "step": 2, "tool": "wiki_read", "arguments": {"title": "Ada Lovelace"}}
+{"kind": "observation", "step": 2, "tool": "wiki_read", "observation": {"ok": true, "fixture": true, "title": "Ada Lovelace", "url": "https://en.wikipedia.org/wiki/Ada_Lovelace", "text": "Ada Lovelace was an English mathematician, born on 10 December 1815."}}
+{"kind": "model", "step": 3}
+{"kind": "action", "step": 3, "tool": "calculator", "arguments": {"expression": "1815 + 100"}}
+{"kind": "observation", "step": 3, "tool": "calculator", "observation": {"ok": true, "result": 1915}}
+{"kind": "model", "step": 4}
+{"kind": "final", "step": 4, "answer": "Ada Lovelace 出生于 1815 年，100 年后是 1915 年。\n来源：https://en.wikipedia.org/wiki/Ada_Lovelace"}
+{"kind": "end", "step": 4, "stop_reason": "completed"}

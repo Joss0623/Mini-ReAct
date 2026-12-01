@@ -1,0 +1,10 @@
+{"kind": "run", "mode": "scripted_demo", "question": "演示一次计算器错误，以及收到错误观察后的参数修正。", "stop_reason": "completed"}
+{"kind": "model", "step": 1}
+{"kind": "action", "step": 1, "tool": "calculator", "arguments": {"expression": "12 / 0"}}
+{"kind": "observation", "step": 1, "tool": "calculator", "observation": {"ok": false, "error": {"type": "ZeroDivisionError", "message": "division by zero"}}}
+{"kind": "model", "step": 2}
+{"kind": "action", "step": 2, "tool": "calculator", "arguments": {"expression": "12 / 3"}}
+{"kind": "observation", "step": 2, "tool": "calculator", "observation": {"ok": true, "result": 4.0}}
+{"kind": "model", "step": 3}
+{"kind": "final", "step": 3, "answer": "第一次调用得到除零错误；改为 12 / 3 后，结果是 4.0。"}
+{"kind": "end", "step": 3, "stop_reason": "completed"}
