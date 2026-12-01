@@ -1,0 +1,71 @@
+{
+  "question": "Use calculator to compute (72 + 3) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+  "mode": "local_policy",
+  "answer": "150",
+  "stop_reason": "completed",
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "elapsed_seconds": 1.046,
+  "events": [
+    {
+      "kind": "model",
+      "step": 1
+    },
+    {
+      "kind": "action",
+      "step": 1,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(72 + 3) * 2"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 1,
+      "tool": "calculator",
+      "observation": {
+        "ok": false,
+        "fixture": true,
+        "error": {
+          "type": "TransientFixtureError",
+          "message": "Temporary calculator failure; retry the same expression."
+        }
+      }
+    },
+    {
+      "kind": "model",
+      "step": 2
+    },
+    {
+      "kind": "action",
+      "step": 2,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(72 + 3) * 2"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 2,
+      "tool": "calculator",
+      "observation": {
+        "ok": true,
+        "result": 150
+      }
+    },
+    {
+      "kind": "model",
+      "step": 3
+    },
+    {
+      "kind": "final",
+      "step": 3,
+      "answer": "150"
+    },
+    {
+      "kind": "end",
+      "step": 3,
+      "stop_reason": "completed"
+    }
+  ]
+}

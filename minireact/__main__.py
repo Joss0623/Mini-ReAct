@@ -15,12 +15,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Mini-ReAct · Wikipedia + calculator · zero runtime dependencies")
     parser.add_argument("question", nargs="?")
     parser.add_argument("--demo", choices=QUESTIONS, help="Scripted offline demo, without a model API")
+    parser.add_argument("--local-model", help="Optional locally trained checkpoint; requires the train extra")
+    parser.add_argument("--device", default="auto", help="Device for --local-model")
     parser.add_argument("--output", help="Output prefix for JSON, JSONL, and HTML")
     parser.add_argument("--max-steps", type=int, default=8)
     parser.add_argument("--max-tool-calls", type=int, default=10)
     parser.add_argument("--max-seconds", type=float, default=90)
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
+    if args.demo and args.local_model:
+        parser.error("Choose --demo or --local-model")
     if not args.demo and not args.question:
         parser.error("Provide a question or use --demo research")
 
@@ -32,7 +36,12 @@ def main(argv=None):
     try:
         budget = Budget(max_steps=args.max_steps, max_tool_calls=args.max_tool_calls,
                         max_seconds=args.max_seconds)
-        model = DemoModel(args.demo) if args.demo else ChatClient.from_env()
+        if args.local_model:
+            from .rl.model import LocalPolicy, load_model
+            policy, tokenizer = load_model(args.local_model, args.device)
+            model = LocalPolicy(policy, tokenizer, temperature=0.)
+        else:
+            model = DemoModel(args.demo) if args.demo else ChatClient.from_env()
         question = QUESTIONS[args.demo] if args.demo else args.question
         agent = Agent(model, Tools(offline=bool(args.demo)), budget, on_event=show)
         result = agent.run(question)

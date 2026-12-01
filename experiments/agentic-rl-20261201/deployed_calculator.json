@@ -1,0 +1,46 @@
+{
+  "question": "Use calculator to compute (37 + 19) * 2. Return only the number.",
+  "mode": "local_policy",
+  "answer": "112",
+  "stop_reason": "completed",
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "elapsed_seconds": 1.204,
+  "events": [
+    {
+      "kind": "model",
+      "step": 1
+    },
+    {
+      "kind": "action",
+      "step": 1,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(37 + 19) * 2"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 1,
+      "tool": "calculator",
+      "observation": {
+        "ok": true,
+        "result": 112
+      }
+    },
+    {
+      "kind": "model",
+      "step": 2
+    },
+    {
+      "kind": "final",
+      "step": 2,
+      "answer": "112"
+    },
+    {
+      "kind": "end",
+      "step": 2,
+      "stop_reason": "completed"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+test_bad_json_is_visible_and_recoverable (test_agent.AgentTests) ... ok
+test_budget_values (test_agent.AgentTests) ... ok
+test_deadline_after_model_call (test_agent.AgentTests) ... ok
+test_error_budget (test_agent.AgentTests) ... ok
+test_error_recovery (test_agent.AgentTests) ... ok
+test_html_does_not_execute_tool_content (test_agent.AgentTests) ... ok
+test_loop_terminates (test_agent.AgentTests) ... ok
+test_model_error_and_empty_response (test_agent.AgentTests) ... ok
+test_research_uses_observations_and_cites_source (test_agent.AgentTests) ... ok
+test_step_and_tool_budgets (test_agent.AgentTests) ... ok
+test_unknown_tool_reaches_model_as_error (test_agent.AgentTests) ... ok
+test_arithmetic (test_agent.CalculatorTests) ... ok
+test_rejects_execution_and_unbounded_numbers (test_agent.CalculatorTests) ... ok
+test_http_client_to_agent_loop (test_agent.IntegrationTests) ... ok
+test_invalid_arguments (test_agent.IntegrationTests) ... ok
+test_live_client_request_shape_and_private_fields (test_agent.IntegrationTests) ... ok
+test_wikipedia_transport_and_citations (test_agent.IntegrationTests) ... ok
+test_action_logps_select_only_new_action_tokens (test_rl.ObjectiveTests) ... ok
+test_clipping_and_kl_reference (test_rl.ObjectiveTests) ... ./tests/test_rl.py:122: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  self.assertGreater(float(kl), 0.)
+ok
+test_zero_scalar_surrogate_can_have_nonzero_gradient (test_rl.ObjectiveTests) ... ok
+test_all_expert_episodes_use_real_agent_and_tools (test_rl.RLTests) ... ok
+test_correct_answer_without_execution_does_not_win (test_rl.RLTests) ... ok
+test_fresh_environment_and_error_recovery (test_rl.RLTests) ... ok
+test_observation_is_context_not_a_supervised_target (test_rl.RLTests) ... ok
+test_source_and_numeric_bag_do_not_pass (test_rl.RLTests) ... ok
+test_splits_and_supervision_exclude_test (test_rl.RLTests) ... ok
+test_wire_format_is_strict_and_preserves_tool_protocol (test_rl.RLTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 3.582s
+
+OK

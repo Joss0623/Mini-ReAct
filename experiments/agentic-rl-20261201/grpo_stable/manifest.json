@@ -1,0 +1,38 @@
+{
+  "stage": "grpo",
+  "source_model": ".runs/agentic-rl/sft_warmup/final",
+  "seed": 42,
+  "requested_steps": 12,
+  "parameters": 494032768,
+  "probe": "first attention q_proj.weight",
+  "probe_delta_l2": 0.0006122335908003151,
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "4.57.6"
+  },
+  "precision": "FP32 master weights / optimizer; BF16 autocast on supported CUDA",
+  "config": {
+    "command": "grpo",
+    "model": ".runs/agentic-rl/sft_warmup/final",
+    "output": ".runs/agentic-rl/grpo_stable",
+    "device": "auto",
+    "seed": 42,
+    "max_context": 4096,
+    "steps": 12,
+    "lr": 5e-07,
+    "max_new_tokens": 160,
+    "temperature": 1.0,
+    "group_size": 4,
+    "epochs": 1,
+    "clip": 0.2,
+    "beta": 0.1,
+    "reward": "process",
+    "sampling": "balanced"
+  },
+  "optimizer_updates": 2,
+  "skipped_zero_variance_groups": 10,
+  "sampled_trajectories": 48,
+  "wall_seconds": 78.73396449000575,
+  "loss": "GRPO clipped token IS; trajectory-length normalization; k3 reference KL",
+  "observation_loss": "excluded: each forward selects only the newly generated action tokens"
+}

@@ -1,0 +1,98 @@
+{
+  "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 72 to that year. Return only the resulting number and the Wikipedia source URL.",
+  "mode": "local_policy",
+  "answer": "1951 https://en.wikipedia.org/wiki/Albert_Einstein",
+  "stop_reason": "completed",
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "elapsed_seconds": 1.83,
+  "events": [
+    {
+      "kind": "model",
+      "step": 1
+    },
+    {
+      "kind": "action",
+      "step": 1,
+      "tool": "wiki_search",
+      "arguments": {
+        "query": "Albert Einstein"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 1,
+      "tool": "wiki_search",
+      "observation": {
+        "ok": true,
+        "fixture": true,
+        "results": [
+          {
+            "title": "Albert Einstein",
+            "snippet": "Read this page for the birth year.",
+            "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "step": 2
+    },
+    {
+      "kind": "action",
+      "step": 2,
+      "tool": "wiki_read",
+      "arguments": {
+        "title": "Albert Einstein"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 2,
+      "tool": "wiki_read",
+      "observation": {
+        "ok": true,
+        "fixture": true,
+        "title": "Albert Einstein",
+        "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+        "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+      }
+    },
+    {
+      "kind": "model",
+      "step": 3
+    },
+    {
+      "kind": "action",
+      "step": 3,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "1879 + 72"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 3,
+      "tool": "calculator",
+      "observation": {
+        "ok": true,
+        "result": 1951
+      }
+    },
+    {
+      "kind": "model",
+      "step": 4
+    },
+    {
+      "kind": "final",
+      "step": 4,
+      "answer": "1951 https://en.wikipedia.org/wiki/Albert_Einstein"
+    },
+    {
+      "kind": "end",
+      "step": 4,
+      "stop_reason": "completed"
+    }
+  ]
+}

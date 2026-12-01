@@ -1,0 +1,101 @@
+{
+  "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 42 to that year. Return only the resulting number and the Wikipedia source URL.",
+  "mode": "local_policy",
+  "answer": "1867 https://en.wikipedia.org/wiki/Marie_Curie",
+  "stop_reason": "completed",
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "elapsed_seconds": 1.887,
+  "events": [
+    {
+      "kind": "model",
+      "step": 1
+    },
+    {
+      "kind": "action",
+      "step": 1,
+      "tool": "wiki_search",
+      "arguments": {
+        "query": "Marie Curie"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 1,
+      "tool": "wiki_search",
+      "observation": {
+        "ok": true,
+        "fixture": true,
+        "results": [
+          {
+            "title": "Marie Curie",
+            "snippet": "Read this page for the birth year.",
+            "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "step": 2
+    },
+    {
+      "kind": "action",
+      "step": 2,
+      "tool": "wiki_read",
+      "arguments": {
+        "title": "Marie Curie"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 2,
+      "tool": "wiki_read",
+      "observation": {
+        "ok": true,
+        "fixture": true,
+        "title": "Marie Curie",
+        "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+        "text": "Marie Curie was born in 1867. This is an authored offline fixture."
+      }
+    },
+    {
+      "kind": "model",
+      "step": 3
+    },
+    {
+      "kind": "action",
+      "step": 3,
+      "tool": "calculator",
+      "arguments": {
+        "expression": "1867 https://en.wikipedia.org/wiki/Marie_Curie"
+      }
+    },
+    {
+      "kind": "observation",
+      "step": 3,
+      "tool": "calculator",
+      "observation": {
+        "ok": false,
+        "error": {
+          "type": "SyntaxError",
+          "message": "invalid syntax (<unknown>, line 1)"
+        }
+      }
+    },
+    {
+      "kind": "model",
+      "step": 4
+    },
+    {
+      "kind": "final",
+      "step": 4,
+      "answer": "1867 https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+      "kind": "end",
+      "step": 4,
+      "stop_reason": "completed"
+    }
+  ]
+}

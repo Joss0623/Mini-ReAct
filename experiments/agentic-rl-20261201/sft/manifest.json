@@ -1,0 +1,27 @@
+{
+  "stage": "sft",
+  "source_model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42,
+  "requested_steps": 120,
+  "parameters": 494032768,
+  "probe": "first attention q_proj.weight",
+  "probe_delta_l2": 0.2885821759700775,
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "4.57.6"
+  },
+  "precision": "FP32 master weights / optimizer; BF16 autocast on supported CUDA",
+  "config": {
+    "command": "sft",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "output": ".runs/agentic-rl/sft",
+    "device": "auto",
+    "seed": 42,
+    "max_context": 4096,
+    "steps": 120,
+    "lr": 5e-05,
+    "batch_size": 4
+  },
+  "optimizer_updates": 120,
+  "wall_seconds": 77.36126704199705
+}

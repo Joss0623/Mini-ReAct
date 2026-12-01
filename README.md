@@ -5,6 +5,8 @@
 
 **一个能查 Wikipedia、调用计算器、根据工具反馈继续执行的极简 ReAct Agent。**
 
+现已在同一个执行器上加入 **Agentic RL：SFT → 多轮工具采样 → 可验证奖励 → GRPO 更新 → 任务评测与轨迹回放**。核心推理仍然零依赖，训练使用可选 PyTorch / Transformers 依赖。见[训练指南](docs/agentic-rl.md)和[实测记录](experiments/agentic-rl-20261201/RESULTS.md)。
+
 从工具调用到停止条件都显式实现，核心代码不依赖 Agent 框架。Python 标准库即可运行；接入支持 Function Calling 的 OpenAI-compatible 模型后，由模型决定调用哪个工具以及何时回答。
 
 ```text
@@ -55,6 +57,15 @@ python3 -m minireact --demo loop --output .runs/loop
 已生成的示例见 [research trace](examples/research.json)、[recovery trace](examples/recovery.json)，HTML 可下载到本地打开。每条记录包含运行模式；`scripted_demo` 是执行机制演示，真实模型的表现需在 `live` 模式评测。
 
 ## 接入真实模型
+
+本地训练后的检查点可直接接回原命令行：
+
+```bash
+python -m minireact 'Use calculator to compute (37 + 19) * 2. Return only the number.' \
+  --local-model .runs/grpo/final --output .runs/trained-agent
+```
+
+这一路径需要安装 `pip install -e '.[train]'`；原有 API 模式和离线 demo 仍无需第三方依赖。
 
 配置一个支持 Chat Completions Function Calling 的模型：
 
@@ -123,7 +134,7 @@ python3 -m unittest discover -s tests -v
 1. 工具调用失败后，什么信息应该作为 Observation 返回给模型？
 2. 如何区分模型已完成任务、工具报错、重复动作和预算耗尽？
 3. 只有答案正确是否足够，还应如何检查来源和工具使用过程？
-4. 若继续做 Agent 后训练，如何从这些执行记录构建失败分类、可验证监督与偏好数据？
+4. GRPO 的组内同分、小幅成本差异和策略退化分别如何从训练日志与独立评测中识别？
 
 ## 参考
 

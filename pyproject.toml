@@ -12,8 +12,12 @@ license = {text = "MIT"}
 authors = [{name = "Simengxu Qiao"}]
 dependencies = []
 
+[project.optional-dependencies]
+train = ["torch>=2.5,<3", "transformers>=4.57,<5"]
+
 [project.scripts]
 mini-react = "minireact.__main__:main"
+mini-react-rl = "minireact.rl.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["minireact*"]

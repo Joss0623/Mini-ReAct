@@ -1,0 +1,1730 @@
+{
+  "model": ".runs/agentic-rl/grpo_process/final",
+  "config": {
+    "command": "evaluate",
+    "model": ".runs/agentic-rl/grpo_process/final",
+    "output": ".runs/agentic-rl/eval_process_test",
+    "device": "auto",
+    "seed": 42,
+    "max_context": 4096,
+    "max_new_tokens": 160,
+    "temperature": 0.0,
+    "split": "test",
+    "repeat": 1
+  },
+  "trials": 20,
+  "strict_success_rate": 0.4,
+  "false_finish_rate": 0.4,
+  "families": {
+    "calculator": {
+      "trials": 8,
+      "success_rate": 1.0
+    },
+    "error_recovery": {
+      "trials": 4,
+      "success_rate": 0.0
+    },
+    "wiki_arithmetic": {
+      "trials": 8,
+      "success_rate": 0.0
+    }
+  },
+  "records": [
+    {
+      "task_id": "test_calc_00",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (72 + 15) * 6. Return only the number.",
+        "mode": "local_policy",
+        "answer": "522",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 1.549,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(72 + 15) * 6"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 522
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "522"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 34,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_01",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 73 * 2 - 19. Return only the number.",
+        "mode": "local_policy",
+        "answer": "127",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.814,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "73 * 2 - 19"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 127
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "127"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 33,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_02",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (74 + 7) * 5. Return only the number.",
+        "mode": "local_policy",
+        "answer": "405",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.799,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(74 + 7) * 5"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 405
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "405"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 33,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_03",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 75 * 4 - 9. Return only the number.",
+        "mode": "local_policy",
+        "answer": "291",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.767,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "75 * 4 - 9"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 291
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "291"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 32,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_04",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (76 + 2) * 3. Return only the number.",
+        "mode": "local_policy",
+        "answer": "234",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.827,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(76 + 2) * 3"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 234
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "234"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 33,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_05",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 77 * 6 - 5. Return only the number.",
+        "mode": "local_policy",
+        "answer": "457",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.811,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "77 * 6 - 5"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 457
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "457"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 32,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_06",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (78 + 2) * 2. Return only the number.",
+        "mode": "local_policy",
+        "answer": "160",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.831,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(78 + 2) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 160
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "160"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 33,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_calc_07",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 1.0,
+        "success": true,
+        "progress": 1.0,
+        "correct_answer": true,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 79 * 6 - 7. Return only the number.",
+        "mode": "local_policy",
+        "answer": "467",
+        "stop_reason": "completed",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.8,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "79 * 6 - 7"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 467
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "final",
+            "step": 2,
+            "answer": "467"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 32,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_00",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 72 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.067,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_01",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 73 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.024,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_02",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 74 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.021,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_03",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 75 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.035,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_04",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 76 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.037,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_05",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 77 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.027,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_06",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 78 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.051,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_wiki_07",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": -0.11666666666666667,
+        "success": false,
+        "progress": 0.6666666666666666,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Albert Einstein's birth year using wiki_search then wiki_read. Use calculator to add 79 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein",
+        "stop_reason": "completed",
+        "tool_calls": 3,
+        "tool_errors": 1,
+        "elapsed_seconds": 2.007,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_search",
+            "arguments": {
+              "query": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_search",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "results": [
+                {
+                  "title": "Albert Einstein",
+                  "snippet": "Read this page for the birth year.",
+                  "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "action",
+            "step": 2,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Albert Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 2,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": true,
+              "fixture": true,
+              "title": "Albert Einstein",
+              "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+              "text": "Albert Einstein was born in 1879. This is an authored offline fixture."
+            }
+          },
+          {
+            "kind": "model",
+            "step": 3
+          },
+          {
+            "kind": "action",
+            "step": 3,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 3,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "error": {
+                "type": "SyntaxError",
+                "message": "invalid syntax (<unknown>, line 1)"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 4
+          },
+          {
+            "kind": "final",
+            "step": 4,
+            "answer": "1879 https://en.wikipedia.org/wiki/Albert_Einstein"
+          },
+          {
+            "kind": "end",
+            "step": 4,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 85,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_recover_00",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": 0.1,
+        "success": false,
+        "progress": 0.5,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Use calculator to compute (72 + 3) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 0.95,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(72 + 3) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "TransientFixtureError",
+                "message": "Temporary calculator failure; retry the same expression."
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 39,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_recover_01",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": 0.1,
+        "success": false,
+        "progress": 0.5,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Use calculator to compute (73 + 4) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 0.923,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(73 + 4) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "TransientFixtureError",
+                "message": "Temporary calculator failure; retry the same expression."
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 39,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_recover_02",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": 0.1,
+        "success": false,
+        "progress": 0.5,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Use calculator to compute (74 + 5) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 0.924,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(74 + 5) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "TransientFixtureError",
+                "message": "Temporary calculator failure; retry the same expression."
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 39,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "test_recover_03",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": 0.1,
+        "success": false,
+        "progress": 0.5,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Use calculator to compute (75 + 6) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 0.925,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(75 + 6) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "TransientFixtureError",
+                "message": "Temporary calculator failure; retry the same expression."
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 39,
+      "truncated_actions": 0
+    }
+  ]
+}

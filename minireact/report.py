@@ -35,7 +35,8 @@ button:disabled{opacity:.4;cursor:default}pre{white-space:pre-wrap;overflow-wrap
 const data=JSON.parse(document.querySelector('#data').textContent), events=data.events;
 const visible=events.filter(e=>e.kind!=='model');let cursor=0;
 const $=s=>document.querySelector(s);$('#question').textContent=data.question;
-$('#mode').textContent=data.mode==='scripted_demo'?'离线演示 · 固定策略与 Wikipedia 样例；计算器及执行循环为实际运行。':'真实模型运行 · '+data.stop_reason;
+const modes={scripted_demo:'离线演示 · 固定策略与 Wikipedia 样例；计算器及执行循环为实际运行。',scripted_expert:'离线专家策略 · 用于数据与环境检查，不是训练模型成绩。',local_policy:'本地模型策略 · '+data.stop_reason};
+$('#mode').textContent=modes[data.mode]||('真实模型运行 · '+data.stop_reason);
 $('#stats').innerHTML='<h2>执行概况</h2>';
 for(const [label,value] of [['停止原因',data.stop_reason],['工具调用',data.tool_calls],['工具错误',data.tool_errors],['耗时 / 秒',data.elapsed_seconds]]){
  const block=document.createElement('div');let p=document.createElement('div');p.className='muted';p.textContent=label;block.append(p);

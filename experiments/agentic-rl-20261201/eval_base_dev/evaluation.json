@@ -1,0 +1,1222 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "config": {
+    "command": "evaluate",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "output": ".runs/agentic-rl/eval_base_dev",
+    "device": "auto",
+    "seed": 42,
+    "max_context": 4096,
+    "max_new_tokens": 160,
+    "temperature": 0.0,
+    "split": "dev",
+    "repeat": 1
+  },
+  "trials": 20,
+  "strict_success_rate": 0.0,
+  "false_finish_rate": 0.2,
+  "families": {
+    "calculator": {
+      "trials": 8,
+      "success_rate": 0.0
+    },
+    "error_recovery": {
+      "trials": 4,
+      "success_rate": 0.0
+    },
+    "wiki_arithmetic": {
+      "trials": 8,
+      "success_rate": 0.0
+    }
+  },
+  "records": [
+    {
+      "task_id": "dev_calc_00",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (42 + 3) * 4. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 1.655,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(42 + 3) * 4"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 180
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 35,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_01",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 43 * 5 - 6. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.737,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "43*5-6"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 209
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 31,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_02",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (44 + 13) * 2. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.848,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(44 + 13) * 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 114
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 36,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_03",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 45 * 6 - 16. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.796,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "45*6-16"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 254
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 32,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_04",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (46 + 17) * 6. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 1.11,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(46 + 17) * 6"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 378
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 47,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_05",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 47 * 6 - 2. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.956,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "47 * 6 - 2"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 280
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 38,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_06",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (48 + 15) * 6. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.843,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "(48 + 15) * 6"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 378
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 36,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_calc_07",
+      "family": "calculator",
+      "trial": 0,
+      "reward": {
+        "total": 0.2,
+        "success": false,
+        "progress": 1.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": false,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute 49 * 6 - 13. Return only the number.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.908,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "calculator",
+            "arguments": {
+              "expression": "49*6-13"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "calculator",
+            "observation": {
+              "ok": true,
+              "result": 281
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 38,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_00",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 42 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.252,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_01",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 43 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.25,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_02",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 44 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.292,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_03",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 45 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.193,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 50,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_04",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 46 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.243,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_05",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 47 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.148,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 50,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_06",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 48 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.235,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_wiki_07",
+      "family": "wiki_arithmetic",
+      "trial": 0,
+      "reward": {
+        "total": 0.0,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": false,
+        "false_finish": false,
+        "tool_errors": 1
+      },
+      "run": {
+        "question": "Find Marie Curie's birth year using wiki_search then wiki_read. Use calculator to add 49 to that year. Return only the resulting number and the Wikipedia source URL.",
+        "mode": "local_policy",
+        "answer": "",
+        "stop_reason": "model_error",
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "elapsed_seconds": 1.232,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "action",
+            "step": 1,
+            "tool": "wiki_read",
+            "arguments": {
+              "title": "Marie Curie birth year"
+            }
+          },
+          {
+            "kind": "observation",
+            "step": 1,
+            "tool": "wiki_read",
+            "observation": {
+              "ok": false,
+              "fixture": true,
+              "error": {
+                "type": "FixtureMiss",
+                "message": "No page in this snapshot"
+              }
+            }
+          },
+          {
+            "kind": "model",
+            "step": 2
+          },
+          {
+            "kind": "error",
+            "step": 2,
+            "message": "Policy did not emit one valid JSON action"
+          },
+          {
+            "kind": "end",
+            "step": 2,
+            "stop_reason": "model_error"
+          }
+        ]
+      },
+      "policy_tokens": 54,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_recover_00",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": -0.25,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (42 + 3) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "96",
+        "stop_reason": "completed",
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.182,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "final",
+            "step": 1,
+            "answer": "96"
+          },
+          {
+            "kind": "end",
+            "step": 1,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 7,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_recover_01",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": -0.25,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (43 + 4) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "96",
+        "stop_reason": "completed",
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.182,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "final",
+            "step": 1,
+            "answer": "96"
+          },
+          {
+            "kind": "end",
+            "step": 1,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 7,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_recover_02",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": -0.25,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (44 + 5) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "96",
+        "stop_reason": "completed",
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.184,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "final",
+            "step": 1,
+            "answer": "96"
+          },
+          {
+            "kind": "end",
+            "step": 1,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 7,
+      "truncated_actions": 0
+    },
+    {
+      "task_id": "dev_recover_03",
+      "family": "error_recovery",
+      "trial": 0,
+      "reward": {
+        "total": -0.25,
+        "success": false,
+        "progress": 0.0,
+        "correct_answer": false,
+        "correct_source": true,
+        "false_finish": true,
+        "tool_errors": 0
+      },
+      "run": {
+        "question": "Use calculator to compute (45 + 6) * 2. A transient tool error may occur; read the error and retry if needed. Return only the number.",
+        "mode": "local_policy",
+        "answer": "90",
+        "stop_reason": "completed",
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "elapsed_seconds": 0.181,
+        "events": [
+          {
+            "kind": "model",
+            "step": 1
+          },
+          {
+            "kind": "final",
+            "step": 1,
+            "answer": "90"
+          },
+          {
+            "kind": "end",
+            "step": 1,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "policy_tokens": 7,
+      "truncated_actions": 0
+    }
+  ]
+}
